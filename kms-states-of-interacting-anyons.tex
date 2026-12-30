@@ -1,0 +1,349 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Gc}{\mathcal G}
+\newcommand{\Ghat}{\widehat G}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\osc}{osc}
+
+\title[Interacting anyons]{KMS states of the abelian quantum double with interacting anyons}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+
+\subjclass[2020]{Primary 82B10; Secondary 46L60, 82B26, 81P73}
+\keywords{Quantum double model, toric code, KMS states, Gibbs measures, anyons, $C^*$-diagonal}
+
+\hypersetup{pdftitle={KMS states of the abelian quantum double with interacting anyons},pdfauthor={Yitzchak Shmalo}}
+
+\begin{document}
+
+\begin{abstract}
+Kitaev's quantum double model of a finite abelian group $G$ has one Kubo--Martin--Schwinger (KMS) state at every inverse temperature when its anyons do not interact (Polo Ojito and Prodan). We add any bounded finite range interaction between the charges and fluxes. Then the KMS states at inverse temperature $\beta$ are in bijection with the Gibbs measures of the classical lattice gas with the same energy. So there is one KMS state for weak interactions, while the toric code with bounded charge energies and a ferromagnetic coupling between neighbouring plaquette operators has two extremal states below the Onsager temperature and one above. The proof shows that here canonical Gibbs measures are Gibbs measures. Earlier work of the author on perturbed toric codes noted the several states of this coupling and proved this step for the parity of the fluxes.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Kitaev's quantum double model \cite{Kitaev} of a finite group $G$ is a commuting projector Hamiltonian on the square lattice whose excitations are anyons, charges at the vertices and fluxes at the plaquettes. For abelian $G$ the vertex and plaquette operators generate a maximal abelian subalgebra, and Polo Ojito and Prodan \cite{POP} used this to show that the model has exactly one KMS state at every inverse temperature $\beta\in[0,\infty)$; for the toric code the question goes back to Alicki, Fannes and Horodecki \cite{AFH07}. There the anyons do not interact: each charge type at each vertex and each flux type at each plaquette has its own energy. With energy differences bounded over the lattice, uniqueness holds for every finite group \cite[Theorem~1.1]{Sh26}, and for abelian $G$ it is a statement about a product measure.
+
+This paper asks what remains when the anyons interact. We keep the dynamics commuting with the vertex and plaquette operators and add to the energy any bounded interaction of finite range between the charges and fluxes, for instance a coupling $-K B_pB_q$ between neighbouring plaquette operators of the toric code. Interactions of this kind can make the number of KMS states larger than one: the fluxes of the toric code with such a coupling form a two-dimensional Ising model. Whether a small local perturbation of the Hamiltonian still leaves one KMS state was asked in \cite[Open problem~3]{Sh26}. For couplings bounded away from zero it does: there is one KMS state at every temperature for every finite group and every small local perturbation, commuting or not \cite[Theorem~1.1]{ShPert}. Here we treat a different regime, for abelian $G$: interactions which commute with the vertex and plaquette operators but may be of any strength, so that there can be several states. We prove that the quantum problem then reduces exactly to classical statistical mechanics: the KMS states are the Gibbs measures of the lattice gas of charges and fluxes. That the coupling $-K\sum B_pB_q$ by itself gives more than one KMS state at low temperature is noted in \cite[Remark~1.3]{ShTC}.
+
+\medskip
+Let $G$ be a finite abelian group, $V$ the set of vertices and $P$ the set of plaquettes of $\Z^2$, and $\Omega=\Ghat^{V}\times G^{P}$ the space of configurations of charges (elements of the dual group $\Ghat$) and fluxes (elements of $G$). A \emph{local energy} is a family of functions $E_A$ on $\Omega$, one for every finite set $A$ of sites, each depending only on the coordinates in $A$, vanishing when the diameter of $A$ exceeds a fixed range $R$, with a bounded single-site oscillation $\kappa$ (\cref{sec:setting}). It defines a dynamics $\alpha$ on the quasi-local algebra $\A$ of the model, and a specification $\gamma^{\beta}_\Lambda(\omega_\Lambda\mid\omega_{\Lambda^c})\propto e^{-\beta E_\Lambda(\omega)}$ of classical Gibbs measures on $\Omega$. For $E_A=0$ unless $A$ is a single site this is the setting of \cite{POP}.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a finite abelian group, $E$ a local energy and $\beta\in[0,\infty)$. The map sending a probability measure $\mu$ on $\Omega$ to the state $s_\mu(X)=\int\mathbb E(X)\,d\mu$ is an affine bijection from the set of Gibbs measures of the specification $\gamma^\beta$ onto the set of $\beta$-KMS states of $(\A,\alpha)$. Here $\mathbb E\colon\A\to C(\Omega)$ is the conditional expectation onto the diagonal generated by the vertex and plaquette operators.
+\end{theorem}
+
+So the KMS states of the quantum model are, one for one, the Gibbs measures of a classical model, and all known facts on the latter carry over; in particular extremal KMS states correspond to extremal Gibbs measures. Three consequences follow at once.
+
+In classical terms, a KMS measure here is a canonical Gibbs measure: its Boltzmann ratios are prescribed only between configurations with the same total charge and flux in a box \cite{GeorgiiCanonical}. When a particle number is conserved, canonical Gibbs measures form a larger class than Gibbs measures. \Cref{thm:main} rests on the fact that here, where the conserved total charge and flux take values in the finite group $\Ghat\times G$, the two classes coincide. For the parity of the fluxes of the toric code this is \cite[Lemma~7.7]{ShTC}; the argument of \cref{sec:proof} covers every finite abelian group and gives an explicit bound (\cref{lem:forget}). For quantum lattice systems the relation between the KMS condition and a Gibbs condition goes back to Araki and Ion \cite{ArakiIon}.
+
+\begin{corollary}\label{cor:unique}
+Put $o_{xy}=\sup\bigl|E_x(a\mid\omega)-E_x(a\mid\omega')-E_x(b\mid\omega)+E_x(b\mid\omega')\bigr|$, the supremum over $a,b$ and over configurations $\omega,\omega'$ which differ at the single site $y$, where $E_x(a\mid\omega)$ is the sum of the terms $E_A$ with $x\in A$ evaluated with the value $a$ at $x$. If $\beta\sup_x\sum_{y\ne x}o_{xy}<1$ there is exactly one $\beta$-KMS state.
+\end{corollary}
+
+\begin{corollary}\label{cor:product}
+If $E$ has only single-site terms there is exactly one KMS state for every $\beta$, namely the one of \cite{POP}, and its law on $\Omega$ is the product of the Boltzmann laws of the sites.
+\end{corollary}
+
+\begin{theorem}\label{thm:isingtoric}
+Let $\beta\ge0$, $G=\Z/2\Z$, $B_p=(-1)^{\omega_p}$ the plaquette operators with values $\pm1$, $h_v$ energies of the charges with $\sup_v|h_v(1)-h_v(0)|<\infty$, and
+\[
+H=\sum_{v}h_v-K\sum_{\langle p,q\rangle}B_pB_q ,\qquad K>0,
+\]
+the second sum over pairs of plaquettes sharing an edge. Let $\beta_c K=\tfrac12\ln(1+\sqrt2)=0.4407\ldots$ and $m^*(x)=(1-\sinh^{-4}2x)^{1/8}$ for $x>\beta_cK$. If $\beta K\le\beta_cK$ there is exactly one KMS state. If $\beta K>\beta_cK$ there are exactly two extremal KMS states $s_\pm$; they have $s_\pm(B_p)=\pm m^*(\beta K)$ and are translation invariant if all $h_v$ are equal, every KMS state is a convex combination of them, and in every one of them $s(B_0B_q)\to m^*(\beta K)^2$ as $q\to\infty$.
+\end{theorem}
+
+The same holds for $G=\Z/3\Z$ with a Potts coupling $-K\,\mathbf 1[\omega_p=\omega_q]$, $K>0$, between neighbouring fluxes, with three extremal states for $\beta K>\ln(1+\sqrt3)$ (\cref{sec:examples}). The toric code can therefore have a thermal phase transition when its anyons interact, in contrast with the interaction-free case where the two-dimensional model has none \cite{AFH07,POP}. The order parameter is the flux $B_p$ itself, an operator that present implementations of the code read out (\cref{sec:experiment}).
+
+The proof of \cref{thm:main} is in \cref{sec:proof}. It runs along the lines of the proof for non-interacting anyons in \cite{Sh26}, but is simpler: the properties of the energy that are used are its finite range, which makes the sums defining the dynamics and the specification finite, and that the conditional law of one site, given the others, charges every value with a probability bounded below. The paper is arranged as follows. \cref{sec:setting} fixes the setting and the facts from \cite{POP} that are used, \cref{sec:proof} proves \cref{thm:main}, \cref{sec:examples} derives \cref{thm:isingtoric} and its Potts analogue, \cref{sec:experiment} turns the Ising case into a prediction, and \cref{sec:open} lists questions. The symbols are collected in Appendix~\ref{sec:notation}. Interactions that do not commute with the vertex and plaquette operators, non-abelian groups and three dimensions are not covered; we say in \cref{sec:open} where the argument stops.
+
+\begin{center}
+\begin{tabular}{p{0.38\textwidth}p{0.36\textwidth}l}
+\toprule
+result & hypotheses & proved in\\
+\midrule
+\cref{thm:main}, KMS states $=$ Gibbs measures & finite abelian $G$, bounded finite range $E$ & \cref{sec:proof}\\
+\cref{cor:unique}, uniqueness & $\beta\sup_x\sum_yo_{xy}<1$ & \cref{sec:proof}\\
+\cref{cor:product}, no interaction & single-site energies & \cref{sec:proof}\\
+\cref{thm:isingtoric}, toric code with flux coupling & $G=\Z/2\Z$, $K>0$, bounded $h_v(1)-h_v(0)$ & \cref{sec:examples}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Setting}\label{sec:setting}
+
+Sites are the elements of $S=V\sqcup P$; a site $x$ carries the finite group $G_x$, equal to $\Ghat$ if $x\in V$ and to $G$ if $x\in P$. We write the groups multiplicatively. A configuration is $\omega\in\Omega=\prod_xG_x$. The group $\Gamma$ consists of the finitely supported $\gamma\in\prod_xG_x$ with $\prod_{v\in V}\gamma(v)=1$ and $\prod_{p\in P}\gamma(p)=1$; it acts on $\Omega$ by $(\gamma\omega)(x)=\gamma(x)\omega(x)$. For a finite $\Lambda\subset S$ let $\Gamma_\Lambda$ be the subgroup of the elements supported in $\Lambda$, and let $T_\Lambda(\omega)=(\prod_{v\in\Lambda\cap V}\omega(v),\prod_{p\in\Lambda\cap P}\omega(p))\in\Gc:=\Ghat\times G$ be the \emph{class} of $\omega$ on $\Lambda$.
+
+The quasi-local algebra $\A$ of the model is the $C^*$-algebra generated by the matrix algebras $M_{|G|}(\C)$ on the edges. Polo Ojito and Prodan prove for finite abelian $G$ that the $C^*$-algebra $C(\Omega)$ generated by the vertex and plaquette operators is a $C^*$-diagonal of $\A$, whose Weyl groupoid is the transformation groupoid $\Omega\rtimes\Gamma$: $\A\cong C(\Omega)\rtimes\Gamma$ \cite[Section~3 and Theorem~4.5]{POP}. Let $\mathbb E\colon\A\to C(\Omega)$ be the conditional expectation. For a $1$-cocycle $c\colon\Omega\rtimes\Gamma\to\R$ let $\alpha^c_t(f)(\omega,\gamma)=e^{itc(\omega,\gamma)}f(\omega,\gamma)$. A probability measure $\mu$ on $\Omega$ is a \emph{$(c,\beta)$-KMS measure} if $\mu\sim\gamma_*\mu$ for all $\gamma\in\Gamma$ and
+\begin{equation}\label{eq:kmsmeasure}
+\frac{d(\gamma_*\mu)}{d\mu}(\omega)=e^{-\beta c(\omega,\gamma)},\qquad(\gamma_*\mu)(D)=\mu(\gamma^{-1}D).
+\end{equation}
+
+\begin{theorem}[{Renault; \cite[Theorem~4.5]{POP}}]\label{thm:renault}
+The $(\alpha^c,\beta)$-KMS states of $\A$ are exactly the states $s_\mu=\int\mathbb E(\cdot)\,d\mu$ with $\mu$ a $(c,\beta)$-KMS measure, and $\mu\mapsto s_\mu$ is injective.
+\end{theorem}
+
+The statement in \cite{POP} is for the cocycle of the Kitaev Hamiltonian; the proof is Renault's theorem \cite[Chapter~II, Proposition~5.4]{Renault}, which needs only that $\Omega\rtimes\Gamma$ is a principal \'etale groupoid, that is, that $\Gamma$ acts freely, and the injectivity holds because $s_\mu$ restricted to $C(\Omega)$ is $\mu$.
+
+\emph{Local energies.} Write $d(x,y)$ for the Euclidean distance of the centres of two sites. A local energy is a family $E=(E_A)$ of real functions $E_A\in C(\Omega)$, $A\subset S$ finite, with $E_A$ depending on $\omega|_A$ only, $E_A=0$ if $\operatorname{diam}A>R$, and
+\[
+\kappa:=\sup_{x}\ \sup_{a,b\in G_x,\ \omega}\bigl|E_x(a\mid\omega)-E_x(b\mid\omega)\bigr|<\infty,\qquad E_x(a\mid\omega)=\sum_{A\ni x}E_A(a,\omega_{S\setminus x}).
+\]
+This holds if every site lies in at most $N_0$ sets $A$ with $E_A\ne0$ and $\norm{E_A}_\infty\le w$, with $\kappa\le2N_0w$. The terms $h_v,h_p$ of \cite{POP,Sh26} are the sets $A=\{x\}$. For finite $\Lambda$ put $H_\Lambda=\sum_{A\subset\Lambda}E_A\in C(\Omega)$ and $E_\Lambda(\omega)=\sum_{A\cap\Lambda\ne\emptyset}E_A(\omega)$; the last sum is finite and depends on $\omega_\Lambda$ and on the coordinates of $\omega$ within distance $R$ of $\Lambda$. The dynamics is $\alpha_t(X)=\lim_\Lambda e^{itH_\Lambda}Xe^{-itH_\Lambda}$.
+
+\begin{lemma}\label{lem:cocycle}
+For $\gamma\in\Gamma$ the number $c_E(\omega,\gamma)=\sum_A\bigl(E_A(\gamma^{-1}\omega)-E_A(\omega)\bigr)$ is a finite sum, it is a continuous $1$-cocycle, and $\alpha=\alpha^{c_E}$.
+\end{lemma}
+
+\begin{proof}
+Only the $A$ that meet the support of $\gamma$ contribute, and there are finitely many. The cocycle identity $c(\omega,\gamma_1\gamma_2)=c(\omega,\gamma_1)+c(\gamma_1^{-1}\omega,\gamma_2)$ is the telescoping of $E(\gamma_2^{-1}\gamma_1^{-1}\omega)-E(\omega)$. For the dynamics, $\A$ is generated by $C(\Omega)$ and unitaries $F_\gamma$, $\gamma\in\Gamma$, with $F_\gamma^*fF_\gamma=f\circ\gamma^{-1}$ for $f\in C(\Omega)$. Hence $F_\gamma^*H_\Lambda F_\gamma-H_\Lambda$ is, once $\Lambda$ contains the support of $\gamma$ and its neighbourhood of radius $R$, the function $c_E(\cdot,\gamma)$; this is the computation of \cite[Proposition~4.6]{POP}, in which $H_\Lambda$ is only used as a local function of $\omega$. Therefore $\alpha_t(F_\gamma)=F_\gamma\,e^{itc_E(\cdot,\gamma)}$. This is $\alpha^{c_E}_t$, where the element $F_\gamma f$ corresponds to the function $f$ on $\Omega\times\{\gamma\}$. The sign convention is the one for which \eqref{eq:kmsmeasure} makes the product of the Boltzmann laws the KMS measure of Kitaev's Hamiltonian, as in \cite[(4.4)--(4.5)]{POP}.
+\end{proof}
+
+\emph{Gibbs measures.} For finite $\Lambda$ and $\xi\in\Omega$ the specification is the probability on $\Omega_\Lambda=\prod_{x\in\Lambda}G_x$
+\[
+\gamma_\Lambda(\eta\mid\xi)=\frac{e^{-\beta E_\Lambda(\eta\xi)}}{\sum_{\eta'}e^{-\beta E_\Lambda(\eta'\xi)}},
+\]
+where $\eta\xi$ is the configuration equal to $\eta$ on $\Lambda$ and to $\xi$ outside. A probability $\mu$ on $\Omega$ is a Gibbs measure if its conditional law on $\Omega_\Lambda$ given $\omega_{\Lambda^c}=\xi$ is $\gamma_\Lambda(\cdot\mid\xi)$ for every finite $\Lambda$, for $\mu$-almost every $\xi$. The specification is consistent: $\gamma_{\Lambda'}\gamma_\Lambda=\gamma_{\Lambda'}$ for $\Lambda\subset\Lambda'$.
+
+For a single site $x$ the conditional law $q_x(a\mid\omega)=\gamma_{\{x\}}(a\mid\omega)$ satisfies, for every $a$,
+\begin{equation}\label{eq:lowerbound}
+q_x(a\mid\omega)\ \ge\ \frac{e^{-\beta\kappa}}{|G_x|}.
+\end{equation}
+
+\section{Proof of \texorpdfstring{\cref{thm:main}}{Theorem 1.1}}\label{sec:proof}
+
+\begin{lemma}[Gibbs measures are KMS measures]\label{lem:gibbs-kms}
+Every Gibbs measure $\mu$ is a $(c_E,\beta)$-KMS measure.
+\end{lemma}
+
+\begin{proof}
+Let $\gamma\in\Gamma$ and let $\Lambda$ be finite and contain its support. Given $\xi=\omega_{\Lambda^c}$, $\gamma$ is a bijection of $\Omega_\Lambda$ and $\mu(\cdot\mid\xi)=\gamma_\Lambda(\cdot\mid\xi)$. For bounded $f$,
+\[
+\int f\,d\gamma_*\mu=\int\mu(d\xi)\sum_{\eta}\gamma_\Lambda(\gamma^{-1}\eta\mid\xi)f(\eta\xi)=\int\mu(d\xi)\sum_\eta\gamma_\Lambda(\eta\mid\xi)\,e^{-\beta[E_\Lambda(\gamma^{-1}\eta\,\xi)-E_\Lambda(\eta\xi)]}f(\eta\xi),
+\]
+and $E_\Lambda(\gamma^{-1}\eta\xi)-E_\Lambda(\eta\xi)=c_E(\eta\xi,\gamma)$. Hence $d\gamma_*\mu/d\mu=e^{-\beta c_E}$.
+\end{proof}
+
+\begin{lemma}[Conditioning on a box]\label{lem:conditioning}
+Let $\mu$ be a $(c_E,\beta)$-KMS measure, $\Lambda$ finite, and $\mu_\xi$ the conditional law of $\omega_\Lambda$ given $\omega_{\Lambda^c}=\xi$. For $\mu$-almost every $\xi$ and all $\eta,\eta'\in\Omega_\Lambda$ with $T_\Lambda(\eta)=T_\Lambda(\eta')$, either both have $\mu_\xi$-probability $0$ or
+\[
+\frac{\mu_\xi(\eta)}{\mu_\xi(\eta')}=\frac{\gamma_\Lambda(\eta\mid\xi)}{\gamma_\Lambda(\eta'\mid\xi)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $\gamma=\eta'\eta^{-1}\in\Gamma_\Lambda$; it has total charge and flux $1$ because the classes agree. Apply \eqref{eq:kmsmeasure} to $f=\mathbf 1[\omega_\Lambda=\eta']\mathbf 1_B(\omega_{\Lambda^c})$ with $B$ measurable: since $\gamma$ moves only coordinates in $\Lambda$,
+\[
+\int f\circ\gamma\,d\mu=\mu(\omega_\Lambda=\eta,\ \omega_{\Lambda^c}\in B)=\int_{\{\omega_\Lambda=\eta',\,\omega_{\Lambda^c}\in B\}}e^{-\beta c_E(\omega,\gamma)}\,d\mu ,
+\]
+and $c_E(\omega,\gamma)=E_\Lambda(\eta\xi)-E_\Lambda(\eta'\xi)$ depends on $\omega$ only through $\xi$. Dividing by $\mu(\mathrm d\xi)$ gives $\mu_\xi(\eta)=e^{-\beta[E_\Lambda(\eta\xi)-E_\Lambda(\eta'\xi)]}\mu_\xi(\eta')$ for almost every $\xi$, as claimed; there are finitely many pairs.
+\end{proof}
+
+Thus $\mu_\xi=\sum_{g\in\Gc}p_\xi(g)\,\gamma_\Lambda^{(g)}(\cdot\mid\xi)$, where $p_\xi(g)=\mu_\xi(T_\Lambda=g)$ and $\gamma^{(g)}_\Lambda$ is $\gamma_\Lambda$ conditioned on $T_\Lambda=g$. The weights $p_\xi$ are not determined by the Lemma; they are what the next step removes.
+
+\begin{lemma}[A class is forgotten]\label{lem:forget}
+Let $\Lambda'$ be finite, $\xi$ a configuration outside it, $\gamma=\gamma_{\Lambda'}(\cdot\mid\xi)$, $F$ a function of the coordinates in a finite $\Lambda_0\subset\Lambda'$, and $\psi\ne1$ a character of $\Gc$. Let $\Sigma\subset\Lambda'\setminus\Lambda_0$ be a set of sites at which the component of $\psi$ is non-trivial and no two of which lie in a common set $A$ with $E_A\ne0$; any two sites at distance more than $R$ qualify. Then
+\[
+\bigl|\gamma\bigl[F\,\psi(T_{\Lambda'})\bigr]\bigr|\le\norm F_\infty\,(1-e^{-\beta\kappa})^{|\Sigma|}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\psi(T_{\Lambda'}(\omega))=\prod_{x\in\Lambda'}\psi_x(\omega_x)$ where $\psi_x$ is the component of $\psi$ at $x$, a character of $G_x$ ($\psi_V$ at a vertex and $\psi_P$ at a plaquette). Condition on all coordinates outside $\Sigma$. The weight of $\gamma$ is a product over the sites of $\Sigma$ of factors that depend on one site and on the fixed environment, since no term couples two of them, so the coordinates in $\Sigma$ are conditionally independent with the laws $q_x$. The function $F\prod_{x\notin\Sigma}\psi_x$ is fixed by the conditioning and of modulus at most $\norm F_\infty$. For $x\in\Sigma$ let $a=\min q_x$. Because $\psi_x\ne1$ sums to $0$ over $G_x$,
+\[
+\Bigl|\sum_gq_x(g)\psi_x(g)\Bigr|=\Bigl|\sum_g(q_x(g)-a)\psi_x(g)\Bigr|\le1-|G_x|a\le1-e^{-\beta\kappa}
+\]
+by \eqref{eq:lowerbound}. Multiplying over $\Sigma$ and averaging over the remaining coordinates gives the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:forget}
+Choose for every $\psi\ne1$ a set $\Sigma_\psi$ as in \cref{lem:forget}; here $|\Gc|=|G|^2$. With $\rho=\max_{\psi\ne1}(1-e^{-\beta\kappa})^{|\Sigma_\psi|}$, which depends on these choices, and $|\Gc|\rho<1$, for every $g\in\Gc$, every $\Lambda_0\subset\Lambda'$ and every $F$ depending on the coordinates in $\Lambda_0$,
+\[
+\bigl|\gamma(F\mid T_{\Lambda'}=g)-\gamma(F)\bigr|\le\frac{2|\Gc|\,\norm F_\infty\,\rho}{1-|\Gc|\rho}.
+\]
+\end{corollary}
+
+\begin{proof}
+Expanding the indicator in characters, $\gamma(F\mathbf 1[T=g])=|\Gc|^{-1}\sum_\psi\overline{\psi(g)}\gamma[F\psi(T)]$, so $|\gamma(F\mathbf 1[T=g])-\gamma(F)/|\Gc||\le\norm F_\infty\rho$ by \cref{lem:forget}; the case $F=1$ gives $|\gamma(T=g)-1/|\Gc||\le\rho$. The quotient of the two is within the stated distance of $\gamma(F)$.
+\end{proof}
+
+For every character $\psi\ne1$ the set $S_\psi$ of sites at which $\psi$ is non-trivial is a whole class of sites ($V$, $P$ or both), hence infinite, and each site is within the range of boundedly many others; a greedy choice therefore gives independent sets $\Sigma_\psi\subset\Lambda'\setminus\Lambda_0$ whose size tends to infinity as $\Lambda'$ increases to $S$. So $\rho=\rho(\Lambda',\Lambda_0)\to0$.
+
+\begin{proof}[Proof of \cref{thm:main}]
+Let $\mu$ be a $(c_E,\beta)$-KMS measure and $F$ a function of the coordinates in a finite $\Lambda_0$. For $\Lambda'\supset\Lambda_0$, \cref{lem:conditioning} and \cref{cor:forget} give
+\[
+\Bigl|\mu(F)-\int\gamma_{\Lambda'}(F\mid\xi)\,d\mu(\xi)\Bigr|\le\int\mu(d\xi)\sum_gp_\xi(g)\bigl|\gamma^{(g)}_{\Lambda'}(F\mid\xi)-\gamma_{\Lambda'}(F\mid\xi)\bigr|\le\frac{2|\Gc|\norm F_\infty\rho}{1-|\Gc|\rho}\xrightarrow[\Lambda'\uparrow S]{}0 .
+\]
+Now let $\Lambda$ be finite, $A\subset\Omega_\Lambda$, and $B$ a cylinder event on a finite set disjoint from $\Lambda$. The functions $f=\mathbf 1_A\mathbf 1_B$ and $g=\mathbf 1_B\,\gamma_\Lambda(A\mid\cdot)$ depend on finitely many coordinates, because $E$ has finite range, and $\gamma_{\Lambda'}(f\mid\xi)=\gamma_{\Lambda'}(g\mid\xi)$ by consistency once $\Lambda'\supset\Lambda$. Applying the display to $f$ and to $g$ and letting $\Lambda'$ increase gives $\mu(f)=\mu(g)$, which is the Gibbs property for $\Lambda$. So every KMS measure is a Gibbs measure; the converse is \cref{lem:gibbs-kms}; and \cref{thm:renault} with \cref{lem:cocycle} turns KMS measures into KMS states, affinely and injectively.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:unique,cor:product}]
+Dobrushin's condition for the specification asks that $\sup_x\sum_yc_{xy}<1$, with $c_{xy}$ the largest total variation distance between $q_x(\cdot\mid\omega)$ and $q_x(\cdot\mid\omega')$ for $\omega,\omega'$ differing at $y$ \cite{Dobrushin68,Georgii}; then the Gibbs measure is unique. If $p,p'$ are two probabilities on a finite set with $\sup p'/p\le e^{\delta}$ and $\sup p/p'\le e^{\delta}$ then their total variation distance is at most $1-e^{-\delta}\le\delta$. With $f=E_x(\cdot\mid\omega')-E_x(\cdot\mid\omega)$, whose oscillation is at most $o_{xy}$, the ratio of $q_x(\cdot\mid\omega')$ to $q_x(\cdot\mid\omega)$ is
+\[
+\frac{q_x(a\mid\omega')}{q_x(a\mid\omega)}=\frac{e^{-\beta f(a)}}{\sum_bq_x(b\mid\omega)e^{-\beta f(b)}} .
+\]
+The denominator is an average of values of $e^{-\beta f}$, so the ratio lies between $e^{-\beta o_{xy}}$ and $e^{\beta o_{xy}}$. Hence $c_{xy}\le\beta o_{xy}$, which is \cref{cor:unique}. For single-site energies $o_{xy}=0$ and the product measure is the Gibbs measure.
+\end{proof}
+
+\begin{remark}
+Every $X\in\A$ with $\mathbb E(X)=0$ has expectation $0$ in every KMS state; in particular so has every operator which creates or moves a pair of anyons, $F_\gamma$ with $\gamma\ne1$. The state is a classical mixture over configurations of charges and fluxes, which is what one expects of a thermal state of a commuting Hamiltonian, and \cref{thm:main} says that this is all there is.
+\end{remark}
+
+\section{Examples}\label{sec:examples}
+
+\begin{proof}[Proof of \cref{thm:isingtoric}]
+Let $G=\Z/2\Z$. A flux is $\omega_p\in\{0,1\}$ and $B_p=(-1)^{\omega_p}$ is the usual product of four $Z$ operators around $p$. The coupling $-K\sum B_pB_q$ is a local energy of range $1$ in the Euclidean distance of the centres. Since charges and fluxes do not interact in $H$, the conditional law of the charges in a box, given all other coordinates, is the product of the Boltzmann laws of the single sites and does not depend on the fluxes. Hence under a Gibbs measure the charges are independent of the fluxes and have the product Boltzmann law, and the fluxes are a Gibbs measure of the Ising model with coupling $\beta K$ and no field on the lattice of plaquettes, which is again $\Z^2$; conversely every such product is Gibbs. Onsager and Yang \cite{Onsager44,Yang52} computed the critical coupling $\sinh2\beta_cK=1$ and the spontaneous magnetization $m^*$. Aizenman and Higuchi \cite{Aizenman80,Higuchi81} showed that every Gibbs measure of the two-dimensional Ising model is a convex combination of the plus and the minus state, and uniqueness at the critical point follows from \cite{DST17} (the random-cluster model has a continuous transition). Each pure state has $s(B_0B_q)\to s(B_0)s(B_q)=m^*(\beta K)^2$, by clustering, which is the last statement of the theorem. Uniqueness for $16\beta K<1$ also follows from \cref{cor:unique} without any of this.
+\end{proof}
+
+\begin{remark}\label{rem:parity}
+A bound on the energies of the charges is needed. Let $a_v=h_v(1)-h_v(0)$ and suppose that the sum of the numbers $e^{-\beta a_v}$ is finite. Under the product of the Boltzmann laws there are then almost surely finitely many charges, and the parity of their number is not changed by $\Gamma$. Conditioning on this parity gives two different KMS states, also for $\beta K\le\beta_cK$.
+\end{remark}
+
+\emph{Flux energies.}
+
+If the plaquettes also carry the usual energy $-h\sum_pB_p$, the flux model is an Ising model in a field. For $K>0$ and $h\ne0$ the pressure is analytic in $h$ by the Lee--Yang theorem \cite{LeeYang52}, and hence there is one Gibbs measure at every temperature \cite{LML72}, so there is no transition with a uniform flux energy $h\neq0$. For $K<0$, a coupling that favours neighbouring plaquettes of opposite flux, and $h=0$, the substitution $B_p\mapsto(-1)^{p_1+p_2}B_p$ maps the model to the ferromagnetic one: two Néel-ordered KMS states at low temperature.
+
+\emph{The group $\Z/3\Z$.} With zero flux energy and $W=-K\sum\mathbf 1[\omega_p=\omega_q]$, $K>0$, the fluxes form the three-state Potts model, with $e^{\beta_cK}=1+\sqrt3$ \cite{Baxter,BDC12}. For $\beta K>\beta_cK$ every Gibbs measure of the $q$-state Potts model is a convex combination of the $q$ pure phases \cite{CDIV14}, here $q=3$, and these are distinct extremal measures. For $\beta K\le\beta_cK$ there is one Gibbs measure, since for $q\le4$ the wired random-cluster measure has no infinite cluster up to and including the critical point \cite{DST17}. So there is one Gibbs measure for $\beta K\le\beta_cK$ and exactly three extremal ones above, the ordered states; \cref{thm:main} turns this into the same statement for the KMS states.
+
+\emph{Charges and fluxes together.} Terms $E_A$ that involve both a vertex and a plaquette are allowed, for instance $-K'\,\mathbf 1[\omega_v=1]\mathbf 1[\omega_p=1]$ for adjacent $v,p$. They enter the classical model as an attraction or repulsion between a charge and a flux, and \cref{thm:main} again identifies the KMS states with the Gibbs measures. The mutual braiding of a charge and a flux is a property of the algebra $\A$ and is not seen by the diagonal; we say nothing about it here.
+
+\section{What an experiment would see}\label{sec:experiment}
+
+Toric code states on a few dozen qubits have been prepared and their stabilizers read out on a superconducting processor \cite{Satzinger21}, and states of a non-abelian quantum double on a trapped-ion processor \cite{Iqbal24}; the plaquette operators are among the stabilizers of the toric code. For the model of \cref{thm:isingtoric} the quantity to measure is the correlation $C(r)=s(B_0B_r)$ of two plaquette operators at distance $r$. Above the critical temperature it decays exponentially; below, it tends to $m^*(\beta K)^2$ for $r\to\infty$, a value that is known in closed form.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\begin{scope}
+\input{code/figa.tex}
+\draw[->] (0,0) -- (5.3,0); \draw[->] (0,0) -- (0,3.6);
+\foreach \b/\x in {0.3/0, 0.4/1, 0.5/2, 0.6/3, 0.7/4, 0.8/5} {\draw (\x,0) -- (\x,-0.07) node[below]{$\b$};}
+\foreach \y/\t in {0/0,0.5/1.6,1/3.2} {\draw (0,\t) -- (-0.07,\t) node[left]{$\y$};}
+\draw[dashed] (1.4069,0) -- (1.4069,3.2); \node[below] at (1.4069,-0.5) {$\beta_cK$};
+\node[below] at (2.5,-0.75) {$\beta K$}; \node[left,rotate=90] at (-0.65,1.6) {$m^*$};
+\node at (2.5,3.7) {(a) spontaneous flux polarization};
+\end{scope}
+\begin{scope}[xshift=7.4cm]
+\input{code/figb.tex}
+\draw[->] (0,0) -- (5.3,0); \draw[->] (0,0) -- (0,3.6);
+\foreach \r/\x in {0/0, 8/1.6667, 16/3.3333, 24/5} {\draw (\x,0) -- (\x,-0.07) node[below]{$\r$};}
+\foreach \y/\t in {0/0,0.5/1.6,1/3.2} {\draw (0,\t) -- (-0.07,\t) node[left]{$\y$};}
+\node[below] at (2.5,-0.75) {$r$}; \node[left,rotate=90] at (-0.65,1.6) {$C(r)$};
+\node at (2.5,3.7) {(b) correlation of two plaquettes};
+\node[anchor=west] at (2.3,0.5) {\scriptsize $\beta K=0.30$ (dashed)};
+\node[anchor=west] at (2.4,2.25) {\scriptsize $0.44$ (dotted)};
+\node[anchor=west] at (1.3,3.42) {\scriptsize $0.60$ (solid)};
+\end{scope}
+\end{tikzpicture}
+\caption{The toric code with the coupling $-K\sum B_pB_q$. (a)~The spontaneous value $m^*$ of the plaquette operator in the extremal KMS states (Onsager--Yang), against $\beta K$. (b)~The correlation $C(r)=s(B_0B_r)$ in a strip of circumference $10$ plaquettes, computed from the exact transfer matrix. At $\beta K=0.60$ it stays at $0.93$ up to $r=24$, close to $m^*(0.6)^2=0.948$ of the infinite lattice; at $0.30$ it is $0.0017$ at $r=8$ and below $10^{-3}$ for $r\ge9$.}
+\label{fig:ising}
+\end{figure}
+
+In the strip of circumference $10$ the exact values are $C(8)=0.0017$, $0.328$, $0.943$ for $\beta K=0.30$, $0.44$, $0.60$ (\cref{fig:ising}). The value $0.44$ lies just below $\beta_cK=0.4407$, and the strip correlation there still decays slowly with $r$, as it does near a critical point. A stabilizer readout gives each $B_p=\pm1$, so the product $B_0B_r$ is a variable with values $\pm1$ and mean $C$, and over $N$ independent shots its mean has standard error $\sqrt{(1-C^2)/N}$. For $N=400$ this is $0.017$ at $C=0.94$ and $0.047$ at $C=0.33$, so the two values are about twelve standard errors apart. Two caveats are in order. A thermal state is not what a circuit prepares; one needs a preparation, for instance by measurement and feedback or by Gibbs sampling on the classical $B_p$, followed by a decoherence step that kills the off-diagonal parts of the density matrix. And the coupling $B_pB_q$ is a six-body operator in the edge qubits. Neither changes the statement: the order is in the diagonal distribution of the $B_p$ alone.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}[label=\arabic*.]
+\item \emph{Perturbations of the ordered states.} For couplings bounded away from zero a small perturbation of Kitaev's Hamiltonian leaves one KMS state \cite{ShPert}. Do the two extremal states of \cref{thm:isingtoric} persist when a small local perturbation which does not commute with the plaquette operators is added? The proof here stops at \cref{thm:renault}: the dynamics no longer fixes $C(\Omega)$ pointwise, so a KMS state is no longer given by a measure on $\Omega$.
+\item \emph{Non-abelian groups.} For which interactions between the anyons of $D(G)$ does an analogue of \cref{thm:main} hold? The diagonal is not generated by the charges and fluxes, the class of a box is a conjugacy-class valued object with weights $d_a^2$, and the transitive action of $\Gamma_\Lambda$ on a class in \cref{lem:conditioning} has no counterpart.
+\item \emph{Three dimensions.} In the three-dimensional toric code the fluxes are closed loops of dual edges. The changes supported in a box act transitively on the loop configurations that agree with a given outside, so only the charges carry a class, and \cref{lem:forget} is needed for the charges alone. The proof stops at \cref{thm:renault}: it is stated in \cite{POP} for the two-dimensional models, and its analogue for the diagonal generated by the star and plaquette operators with the cube relations is not checked here. If it holds, the classical model of the fluxes is the curvature of a $\Z/2\Z$ lattice gauge field in three dimensions, and the question becomes one about the Gibbs measures of that model.
+\item \emph{Relaxation.} Is the spectral gap of the Davies generator of \cite{LPP23}, which is bounded below uniformly in the size for non-interacting anyons, still uniform once they interact? For the Ising example the classical Glauber dynamics at low temperature has a gap that closes exponentially in the linear size, which suggests that it is not. \cref{thm:main} concerns equilibrium only, and the quantum generator moves non-diagonal operators as well, so the proof gives no information on the dynamics.
+\end{enumerate}
+
+\section*{Code and data availability}
+The program \texttt{code/lemma\_check.py} draws $400$ random couplings, fields and boundary conditions on a $4\times4$ box of $\Z/2\Z$ fluxes and checks the estimate of \cref{lem:forget} by exact enumeration: the left side was at most $0.01$ of the right side in all draws, so the bound is far from sharp and the check shows the direction of the inequality only. The program \texttt{code/lemma\_check3.py} does the same for a $3\times3$ box of $\Z/3\Z$ fluxes with complex characters, with the left side at most $0.03$ of the right in $300$ draws. The program \texttt{code/strip.py} computes the transfer matrix of the Ising model on a cylinder of circumference $10$, the correlations of \cref{fig:ising}(b) and the Onsager curve of \cref{fig:ising}(a). The programs and their output are at \url{https://github.com/yspennstate/kms-states-of-interacting-anyons}. No data were used.
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work.
+They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record
+claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the
+Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving mathematical problems. An agent running Claude Sonnet 5.5 (Anthropic), working through Math Brain~\cite{MathBrainRepo,MathBrainPaper} on the Brain framework~\cite{BrainFramework} under the author's direction, found the argument while reading the open problems of~\cite{Sh26}, proved the statements, wrote the programs and wrote the text. A second Claude agent supplied the counterexample in \cref{rem:parity}, which showed that \cref{thm:isingtoric} needs bounded charge energies, and an agent running Claude Opus 5.6 corrected the statement. Separate Claude agents, in a reviewer's role, checked the proofs. An agent running Claude Sonnet 5.6 prepared the release: it compared the note with the author's later papers on perturbed models and with the notion of a canonical Gibbs measure, rewrote the corresponding parts of the abstract, the introduction and the open problems, and updated the references and declarations. The arguments rest on the description of the KMS states by Polo Ojito and Prodan~\cite{POP}, which uses Renault's theorem~\cite{Renault}, and on the criterion of Dobrushin~\cite{Dobrushin68}. The Ising example uses the work of Onsager~\cite{Onsager44} and Yang~\cite{Yang52} on the magnetisation and of Aizenman~\cite{Aizenman80} and Higuchi~\cite{Higuchi81} on the Gibbs measures. The critical temperature and the Potts case use the results of Coquille, Duminil-Copin, Ioffe and Velenik~\cite{CDIV14} and of Duminil-Copin, Sidoravicius and Tassion~\cite{DST17}. The author set the research direction. The author takes full responsibility for the content.
+
+\appendix
+\section{Notation}\label{sec:notation}
+\begin{center}
+\begin{tabular}{p{0.24\textwidth}p{0.52\textwidth}l}
+\toprule
+symbol & meaning & first in\\
+\midrule
+$V,P,S$ & vertices, plaquettes, and all sites $S=V\sqcup P$ & \cref{sec:setting}\\
+$G_x$ & $\Ghat$ for a vertex and $G$ for a plaquette & \cref{sec:setting}\\
+$\Omega,\ \omega$ & configurations of charges and fluxes & \cref{sec:intro}\\
+$\Gamma,\ \Gamma_\Lambda$ & finitely supported changes of total charge $1$ and flux $1$; those supported in $\Lambda$ & \cref{sec:setting}\\
+$T_\Lambda,\ \Gc$ & class of a configuration on $\Lambda$, and the group $\Ghat\times G$ of classes & \cref{sec:setting}\\
+$E,\ E_A,\ E_\Lambda$ & local energy, its terms, and the sum of the terms meeting $\Lambda$ & \cref{sec:intro}\\
+$R,\ \kappa$ & range and single-site oscillation of $E$ & \cref{sec:intro}\\
+$\gamma_\Lambda(\cdot\mid\xi)$ & Gibbs specification at inverse temperature $\beta$ & \cref{sec:intro}\\
+$q_x$ & conditional law of one site given the others & \cref{sec:setting}\\
+$c_E$ & cocycle of the dynamics & \cref{sec:setting}\\
+$\mathbb E$ & conditional expectation $\A\to C(\Omega)$ & \cref{sec:intro}\\
+$s_\mu$ & KMS state of a measure $\mu$ & \cref{sec:intro}\\
+$o_{xy}$ & mixed oscillation of the energy of $x$ in the variable $y$ & \cref{sec:intro}\\
+$B_p$ & plaquette operator with values $\pm1$ (toric code) & \cref{sec:intro}\\
+$K,\ \beta_cK,\ m^*$ & flux coupling, its critical value, spontaneous value of $B_p$ & \cref{sec:intro}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{Aizenman80} M. Aizenman, \emph{Translation invariance and instability of phase coexistence in the two-dimensional Ising system}, Comm. Math. Phys. 73 (1980), 83--94.
+\bibitem{AFH07} R. Alicki, M. Fannes and M. Horodecki, \emph{A statistical mechanics view on Kitaev's proposal for quantum memories}, J. Phys. A: Math. Theor. 40 (2007), 6451--6467.
+\bibitem{Baxter} R. J. Baxter, \emph{Exactly solved models in statistical mechanics}, Academic Press, London, 1982.
+\bibitem{CDIV14} L. Coquille, H. Duminil-Copin, D. Ioffe and Y. Velenik, \emph{On the Gibbs states of the noncritical Potts model on $\mathbb Z^2$}, Probab. Theory Related Fields 158 (2014), 477--512.
+\bibitem{Dobrushin68} R. L. Dobrushin, \emph{The problem of uniqueness of a Gibbsian random field and the problem of phase transitions}, Funct. Anal. Appl. 2 (1968), 302--312.
+\bibitem{DST17} H. Duminil-Copin, V. Sidoravicius and V. Tassion, \emph{Continuity of the phase transition for planar random-cluster and Potts models with $1\le q\le4$}, Comm. Math. Phys. 349 (2017), 47--107.
+\bibitem{Georgii} H.-O. Georgii, \emph{Gibbs measures and phase transitions}, second edition, de Gruyter Studies in Mathematics 9, de Gruyter, Berlin, 2011.
+\bibitem{Higuchi81} Y. Higuchi, \emph{On the absence of non-translation invariant Gibbs states for the two-dimensional Ising model}, in \emph{Random fields}, Colloq. Math. Soc. J\'anos Bolyai 27, North-Holland, Amsterdam, 1981, 517--534.
+\bibitem{Iqbal24} M. Iqbal, N. Tantivasadakarn, R. Verresen, S. L. Campbell, J. M. Dreiling, C. Figgatt, J. P. Gaebler, J. Johansen, M. Mills, S. A. Moses, J. M. Pino, A. Ransford, M. Rowe, P. Siegfried, R. P. Stutz, M. Foss-Feig, A. Vishwanath and H. Dreyer, \emph{Non-Abelian topological order and anyons on a trapped-ion processor}, Nature 626 (2024), 505--511.
+\bibitem{Kitaev} A. Yu. Kitaev, \emph{Fault-tolerant quantum computation by anyons}, Ann. Physics 303 (2003), 2--30.
+\bibitem{LPP23} A. Lucia, D. P\'erez-Garc\'ia and A. P\'erez-Hern\'andez, \emph{Thermalization in Kitaev's quantum double models via tensor network techniques}, Forum Math. Sigma 11 (2023), e107.
+\bibitem{LeeYang52} T. D. Lee and C. N. Yang, \emph{Statistical theory of equations of state and phase transitions. II. Lattice gas and Ising model}, Phys. Rev. 87 (1952), 410--419.
+\bibitem{Onsager44} L. Onsager, \emph{Crystal statistics. I. A two-dimensional model with an order-disorder transition}, Phys. Rev. 65 (1944), 117--149.
+\bibitem{POP} D. Polo Ojito and E. Prodan, \emph{The full set of KMS-states for abelian Kitaev models}, \href{https://arxiv.org/abs/2603.27436}{arXiv:2603.27436} (2026).
+\bibitem{Renault} J. Renault, \emph{A groupoid approach to $C^*$-algebras}, Lecture Notes in Math. 793, Springer, Berlin, 1980.
+\bibitem{Sh26} Y. Shmalo, \emph{Equilibrium states of Kitaev's quantum double models: uniqueness and anyon statistics}, 2026. \url{https://doi.org/10.5281/zenodo.25620987}, \url{https://github.com/yspennstate/quantum-double-kms-uniqueness}
+\bibitem{ShPert} Y. Shmalo, \emph{Perturbed quantum double models have one thermal state at every positive temperature}, 2026. \url{https://github.com/yspennstate/toric-code-thermal-states} (folder \texttt{quantum-doubles})
+\bibitem{ShTC} Y. Shmalo, \emph{Uniqueness of the thermal state of perturbed toric codes with arbitrary couplings}, 2026. \url{https://github.com/yspennstate/toric-code-thermal-states} (folder \texttt{arbitrary-couplings})
+\bibitem{ArakiIon} H. Araki and P. D. F. Ion, \emph{On the equivalence of KMS and Gibbs conditions for states of quantum lattice systems}, Comm. Math. Phys. 35 (1974), 1--12.
+\bibitem{BDC12} V. Beffara and H. Duminil-Copin, \emph{The self-dual point of the two-dimensional random-cluster model is critical for $q\ge1$}, Probab. Theory Related Fields 153 (2012), 511--542.
+\bibitem{GeorgiiCanonical} H.-O. Georgii, \emph{Canonical Gibbs measures}, Lecture Notes in Math. 760, Springer, Berlin, 1979.
+\bibitem{LML72} J. L. Lebowitz and A. Martin-L\"of, \emph{On the uniqueness of the equilibrium state for Ising spin systems}, Comm. Math. Phys. 25 (1972), 276--282.
+\bibitem{Satzinger21} K. J. Satzinger et al., \emph{Realizing topologically ordered states on a quantum processor}, Science 374 (2021), 1237--1241.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\bibitem{Yang52} C. N. Yang, \emph{The spontaneous magnetization of a two-dimensional Ising model}, Phys. Rev. 85 (1952), 808--816.
+\end{thebibliography}
+
+\end{document}

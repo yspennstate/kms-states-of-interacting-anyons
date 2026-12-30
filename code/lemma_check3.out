@@ -1,0 +1,4 @@
+draws: 300
+max of |E[F psi(T)]| / (1-eta)^4 over all draws and both characters: 0.030173
+draws where the conditional bound is non-vacuous: 77
+max of |P(F|T=g)-P(F)| / bound over those: 2e-06

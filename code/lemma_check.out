@@ -1,0 +1,5 @@
+draws: 400
+max of |E[F psi(T)]| / (1-eta)^8 over all draws: 0.009192
+draws where the conditional bound is non-vacuous: 231
+max of |gamma(F|T=g)-gamma(F)| / bound over those: 2.3e-05
+control (all 15 other sites, NOT independent, bound (1-eta)^15): max ratio 0.0094 (above 1 means the check can fail)
